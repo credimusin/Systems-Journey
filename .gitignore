@@ -22,6 +22,7 @@ zig-out/
 # Executable binaries
 *.exe
 *.out
+*.bin
 
 # --- OpenTofu / Terraform ---
 # Local cache and downloaded providers/modules (can be hundreds of megabytes)

@@ -58,20 +58,16 @@ Developing Staff/Senior-level engineering intuition at the intersection of:
 - **S1W12** — Ch. 8.5-8.8 Exceptional Control Flow II (Signals: sending, receiving, blocking, safe handlers, SIGCHLD 1-bit collapsing & zombie reaping, graceful shutdown in Zig `std.os.linux`). — **Done**
 - **S1W13** — Ch. 9.1-9.8 Virtual Memory I (Address translation, multi-level page tables, TLB, Linux `mm_struct`/VMA, `/proc/self/maps`, `mmap`, minor/major page faults profiling). — **Done**
 - **S1W14** — Ch. 9.9 Dynamic Memory Allocation (Throughput vs utilization, internal/external fragmentation, Bump/Arena, Explicit Free List, First-Fit, splitting, coalescing; Zig `std.mem.Allocator` `VTable`, `arena.zig`, `freelist.zig`). — **Done** *(Ch. 9.10-9.12 → S1W15)*
+- **S1W15** — Ch. 9.10-9.12 & Ch. 10 System-Level I/O (Mark & Sweep GC, common memory bugs vs Zig safety, Unix I/O, fd `0`/`1`/`2`, EOF, short counts & `EINTR`, RIO 4 KB buffering, 3 kernel file tables, `fork()` shared `file pos`, `dup2` redirection; Zig `rio_lab.zig` + `strace -c` ~12000x I/O speedup & `dup2_lab.zig`). — **Done**
 
 ### Current
-- **S1W15: System-Level I/O — Ch. 10 (+ Ch. 9.10-9.12)** (pp. 808-819, 830-851)
-  - *Theory*: Garbage collection overview & common memory bugs (Ch. 9.10-9.12); Unix I/O, files, `open/read/write`, short counts, robust I/O (RIO), metadata, directories, file sharing (descriptor tables), redirection, standard I/O buffering (Ch. 10).
-  - *Zig*: Buffered reader/writer over raw file descriptors; compare syscall counts with `strace -c`.
-  - *Status*: Planned
-
-### Next
-
 - **S1W16: Concurrent Programming — Ch. 12** (pp. 901-953)
   - *Theory*: Concurrency with processes, I/O multiplexing, threads; shared variables, semaphores, producer-consumer, readers-writers, thread safety, races, deadlocks.
   - *Zig*: `std.Thread`, `Mutex`, atomics; bounded producer-consumer ring buffer.
   - *Note*: Needed before the Stage 2 capstone (multi-threaded scheduler).
   - *Status*: Planned
+
+### Next
 
 - **S1W17: Stage 1 Capstone**
   - *Zig*: Production-grade CLI `hexdump`: argument parsing, error sets, buffered I/O (S1W15), signal-safe exit (S1W12).
@@ -366,8 +362,8 @@ Statuses: `Done`, `In Progress`, `Planned (SxWy)`, `Deferred → SxWy`, `Skipped
 | 8 | 8.5-8.8 Signals, nonlocal jumps | 712-739 | S1W12 | Done |
 | 9 | 9.1-9.8 VM, translation, mmap | 750-786 | S1W13 | Done |
 | 9 | 9.9 Dynamic memory allocation | 786-808 | S1W14 | Done |
-| 9 | 9.10-9.12 GC overview, common memory bugs | 808-819 | S1W14 | Deferred → S1W15 |
-| 10 | 10.1-10.12 System-level I/O | 830-851 | S1W15 | Planned |
+| 9 | 9.10-9.12 GC overview, common memory bugs | 808-819 | S1W15 | Done |
+| 10 | 10.1-10.12 System-level I/O | 830-851 | S1W15 | Done |
 | 11 | 11.1-11.7 Network programming | 854-896 | S3W0a | Planned |
 | 12 | 12.1-12.8 Concurrent programming | 901-953 | S1W16 | Planned |
 
