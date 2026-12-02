@@ -59,16 +59,9 @@ Developing Staff/Senior-level engineering intuition at the intersection of:
 - **S1W13** — Ch. 9.1-9.8 Virtual Memory I (Address translation, multi-level page tables, TLB, Linux `mm_struct`/VMA, `/proc/self/maps`, `mmap`, minor/major page faults profiling). — **Done**
 - **S1W14** — Ch. 9.9 Dynamic Memory Allocation (Throughput vs utilization, internal/external fragmentation, Bump/Arena, Explicit Free List, First-Fit, splitting, coalescing; Zig `std.mem.Allocator` `VTable`, `arena.zig`, `freelist.zig`). — **Done** *(Ch. 9.10-9.12 → S1W15)*
 - **S1W15** — Ch. 9.10-9.12 & Ch. 10 System-Level I/O (Mark & Sweep GC, common memory bugs vs Zig safety, Unix I/O, fd `0`/`1`/`2`, EOF, short counts & `EINTR`, RIO 4 KB buffering, 3 kernel file tables, `fork()` shared `file pos`, `dup2` redirection; Zig `rio_lab.zig` + `strace -c` ~12000x I/O speedup & `dup2_lab.zig`). — **Done**
+- **S1W16** — Ch. 12 Concurrent Programming (Part 1 Ch. 12.1-12.4: processes, I/O multiplexing, threads, shared variable model, Load-Update-Store race vs `std.atomic.Value`, `threads_race.zig`; Part 2 Ch. 12.5-12.8: semaphores `P`/`V`, Linux `futex`, `std.Io.Mutex`/`Condition`, spurious wakeups, Bounded Ring Buffer `ring_buffer.zig`, Readers-Writers, local accumulation, reentrancy, Deadlock & Lock Ordering Rule). — **Done**
 
 ### Current
-- **S1W16: Concurrent Programming — Ch. 12** (pp. 901-953)
-  - *Theory*: Concurrency with processes, I/O multiplexing, threads; shared variables, semaphores, producer-consumer, readers-writers, thread safety, races, deadlocks.
-  - *Zig*: `std.Thread`, `Mutex`, atomics; bounded producer-consumer ring buffer.
-  - *Note*: Needed before the Stage 2 capstone (multi-threaded scheduler).
-  - *Status*: Planned
-
-### Next
-
 - **S1W17: Stage 1 Capstone**
   - *Zig*: Production-grade CLI `hexdump`: argument parsing, error sets, buffered I/O (S1W15), signal-safe exit (S1W12).
   - *Status*: Planned
@@ -365,7 +358,8 @@ Statuses: `Done`, `In Progress`, `Planned (SxWy)`, `Deferred → SxWy`, `Skipped
 | 9 | 9.10-9.12 GC overview, common memory bugs | 808-819 | S1W15 | Done |
 | 10 | 10.1-10.12 System-level I/O | 830-851 | S1W15 | Done |
 | 11 | 11.1-11.7 Network programming | 854-896 | S3W0a | Planned |
-| 12 | 12.1-12.8 Concurrent programming | 901-953 | S1W16 | Planned |
+| 12 | 12.1-12.4 Concurrency (processes, I/O mux, threads, shared vars) | 901-923 | S1W16 | Done |
+| 12 | 12.5-12.8 Semaphores, sync, parallelism, thread safety, deadlocks | 923-953 | S1W16 | Done |
 
 ### Skiena (3rd ed.)
 | Ch. | Sections | Sprint | Status |
