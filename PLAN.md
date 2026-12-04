@@ -60,11 +60,10 @@ Developing Staff/Senior-level engineering intuition at the intersection of:
 - **S1W14** — Ch. 9.9 Dynamic Memory Allocation (Throughput vs utilization, internal/external fragmentation, Bump/Arena, Explicit Free List, First-Fit, splitting, coalescing; Zig `std.mem.Allocator` `VTable`, `arena.zig`, `freelist.zig`). — **Done** *(Ch. 9.10-9.12 → S1W15)*
 - **S1W15** — Ch. 9.10-9.12 & Ch. 10 System-Level I/O (Mark & Sweep GC, common memory bugs vs Zig safety, Unix I/O, fd `0`/`1`/`2`, EOF, short counts & `EINTR`, RIO 4 KB buffering, 3 kernel file tables, `fork()` shared `file pos`, `dup2` redirection; Zig `rio_lab.zig` + `strace -c` ~12000x I/O speedup & `dup2_lab.zig`). — **Done**
 - **S1W16** — Ch. 12 Concurrent Programming (Part 1 Ch. 12.1-12.4: processes, I/O multiplexing, threads, shared variable model, Load-Update-Store race vs `std.atomic.Value`, `threads_race.zig`; Part 2 Ch. 12.5-12.8: semaphores `P`/`V`, Linux `futex`, `std.Io.Mutex`/`Condition`, spurious wakeups, Bounded Ring Buffer `ring_buffer.zig`, Readers-Writers, local accumulation, reentrancy, Deadlock & Lock Ordering Rule). — **Done**
+- **S1W17** — **Stage 1 Capstone**: Production-grade zero-allocation CLI `hexdump` (`format.zig`, `io.zig`, `main.zig`): canonical `hexdump -C`, `-s`/`-n`/`-h`/`stdin`, explicit `CliError`/`IoError`, 4 KB RIO buffering (`strace -c`: 17 `read`, 80 `write`, 0 `brk`), `SIGPIPE` (`SIG.IGN` + `BrokenPipe`), signal-safe `SIGINT`/`SIGTERM` exit without `SA.RESTART` (`128 + sig`). — **Done**
 
 ### Current
-- **S1W17: Stage 1 Capstone**
-  - *Zig*: Production-grade CLI `hexdump`: argument parsing, error sets, buffered I/O (S1W15), signal-safe exit (S1W12).
-  - *Status*: Planned
+- Stage 1 weekday CS:APP track complete! Remaining Stage 1 Saturday Infra labs: **I11** (next) & **I12**. Next weekday milestone: **Vacation 1** -> **S2W1** (Skiena Ch. 1–2).
 
 Ch. 11 (Network programming) is moved to the start of Stage 3 (S3W0), where it bridges into DDIA.
 
